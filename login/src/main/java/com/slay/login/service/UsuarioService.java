@@ -19,7 +19,7 @@ public class UsuarioService {
         return ResponseEntity.ok(lista);
     }
 
-    public ResponseEntity<?> obtenerPorId(Long id) {
+    public ResponseEntity<?> obtenerId(Long id) {
         Optional<Usuario> usuario = repo.findById(id);
         if (usuario.isPresent()) {
             return ResponseEntity.ok(usuario.get());

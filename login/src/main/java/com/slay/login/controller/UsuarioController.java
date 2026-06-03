@@ -20,17 +20,17 @@ public class UsuarioController {
 
     @GetMapping("/{id}")
     public ResponseEntity<?> obtenerPorId(@PathVariable Long id) {
-        return service.obtenerPorId(id);
+        return service.obtenerId(id);
     }
 
     @PostMapping
-    public ResponseEntity<?> crear(@RequestBody Usuario usuario) {
-        return service.crear(usuario);
+    public ResponseEntity<?> crear(@RequestBody Usuario u) {
+        return service.crear(u);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> actualizar(@PathVariable Long id, @RequestBody Usuario usuario) {
-        return service.actualizar(id, usuario);
+    public ResponseEntity<?> actualizar(@PathVariable Long id, @RequestBody Usuario u) {
+        return service.actualizar(id, u);
     }
 
     @DeleteMapping("/{id}")

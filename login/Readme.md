@@ -22,7 +22,7 @@ El proyecto está estructurado utilizando un patrón de diseño por capas para s
 * **Service (`UsuarioService.java`):** Corazón del microservicio. Contiene toda la lógica de negocio, validaciones manuales (nombre no vacío, longitud de contraseña) y decide qué respuesta HTTP enviar.
 * **Controller (`AuthController.java`):** Capa externa que expone las rutas web y delega el trabajo al Servicio.
 
----
+---Documentar donde está el CRUD
 
 ## 🔌 Especificación de la API (Endpoints)
 
