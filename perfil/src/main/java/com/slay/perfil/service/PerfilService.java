@@ -18,30 +18,20 @@ public class PerfilService {
     @Autowired
     private UsuarioClient cliente;
 
-    public ResponseEntity<?> crearPerfil(Perfil perfil) {
-        if (perfil.getUsuarioId() == null) {
-            return ResponseEntity.badRequest().body("Error: El usuarioId es obligatorio");
+    public ResponseEntity<?> crear(Perfil p) {
+        if (p.getUsuarioId() == null) {
+            return ResponseEntity.badRequest().body("El usuarioId es obligatorio");
         }
 
         try {
-            cliente.obtenerId(perfil.getUsuarioId());
+            cliente.obtenerId(p.getUsuarioId());
         } catch (FeignException.NotFound e) {
-            return ResponseEntity.status(404).body("Error: El usuario con ID " + perfil.getUsuarioId() + " no existe en el sistema.");
+            return ResponseEntity.status(404).body("El usuario con ID " + p.getUsuarioId() + " no existe en el sistema.");
         } catch (Exception e) {
-            return ResponseEntity.status(500).body("Error: No se pudo conectar con el servicio de Autenticación.");
+            return ResponseEntity.status(500).body("No se pudo conectar con el servicio de Autenticación.");
         }
 
-        if (perfil.getNivel() <= 0) perfil.setNivel(1);
-        Perfil nuevoPerfil = repo.save(perfil);
-        return ResponseEntity.ok(nuevoPerfil);
-    }
-
-    public ResponseEntity<?> crear(Perfil p) {
-        if (p.getUsuarioId() == null) {
-            return ResponseEntity.badRequest().body("Error: El usuarioId es obligatorio");
-        }
         if (p.getNivel() <= 0) p.setNivel(1);
-        
         Perfil nuevoPerfil = repo.save(p);
         return ResponseEntity.ok(nuevoPerfil);
     }
