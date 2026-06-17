@@ -73,6 +73,31 @@ public class CombateService {
             cartasIds = new ArrayList<>(mazoOpt.get().getCartasIds());
         }
 
+        // Si el jugador no tiene cartas, se le asignan 3 iniciales del catálogo
+        if (cartasIds.isEmpty()) {
+            try {
+                var resp = catalogoClient.listarCartas();
+                if (resp.getBody() != null && !resp.getBody().isEmpty()) {
+                    List<Map<String, Object>> todas = resp.getBody();
+                    Collections.shuffle(todas);
+                    Mazo nuevoMazo = new Mazo();
+                    nuevoMazo.setUsuarioId(usuarioId);
+                    nuevoMazo.setCartasIds(new ArrayList<>());
+                    int asignadas = 0;
+                    for (Map<String, Object> c : todas) {
+                        if (asignadas >= 3) break;
+                        String cid = (String) c.get("id");
+                        if (cid != null) {
+                            nuevoMazo.getCartasIds().add(cid);
+                            asignadas++;
+                        }
+                    }
+                    mazoRepo.save(nuevoMazo);
+                    cartasIds = new ArrayList<>(nuevoMazo.getCartasIds());
+                }
+            } catch (Exception ignored) {}
+        }
+
         // 4. Crear batalla
         Batalla b = new Batalla();
         b.setUsuarioId(usuarioId);
@@ -190,6 +215,13 @@ public class CombateService {
 
         b.getHistorial().add(log);
         b.setTurnoActual(b.getTurnoActual() + 1);
+
+        // Reciclar mazo si no quedan cartas
+        if (b.getCartasRestantes().isEmpty() && !b.getCartasUsadasIds().isEmpty()) {
+            b.getCartasRestantes().addAll(b.getCartasUsadasIds());
+            b.getCartasUsadasIds().clear();
+        }
+
         batallaRepo.save(b);
 
         Map<String, Object> resp = buildResponse(b);

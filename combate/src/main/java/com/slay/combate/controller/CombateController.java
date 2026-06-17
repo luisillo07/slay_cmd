@@ -1,6 +1,8 @@
 package com.slay.combate.controller;
 
 import com.slay.combate.service.CombateService;
+import com.slay.combate.service.MazoService;
+import com.slay.combate.service.RecompensaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,6 +15,12 @@ public class CombateController {
 
     @Autowired
     private CombateService combateService;
+
+    @Autowired
+    private RecompensaService recompensaService;
+
+    @Autowired
+    private MazoService mazoService;
 
     @PostMapping("/iniciar")
     public ResponseEntity<?> iniciar(@RequestBody Map<String, Object> body) {
@@ -37,5 +45,22 @@ public class CombateController {
     public ResponseEntity<?> rendirse(@RequestBody Map<String, String> body) {
         String batallaId = body.get("batallaId");
         return ResponseEntity.ok(combateService.rendirse(batallaId));
+    }
+
+    @GetMapping("/recompensas/{batallaId}")
+    public ResponseEntity<?> verRecompensas(@PathVariable String batallaId) {
+        return ResponseEntity.ok(recompensaService.generarRecompensas(batallaId));
+    }
+
+    @PostMapping("/elegir-recompensa")
+    public ResponseEntity<?> elegirRecompensa(@RequestBody Map<String, String> body) {
+        String batallaId = body.get("batallaId");
+        String cartaId = body.get("cartaId");
+        return ResponseEntity.ok(recompensaService.elegirRecompensa(batallaId, cartaId));
+    }
+
+    @GetMapping("/mazo/{usuarioId}")
+    public ResponseEntity<?> verMazo(@PathVariable Long usuarioId) {
+        return ResponseEntity.ok(mazoService.obtenerMazo(usuarioId));
     }
 }
