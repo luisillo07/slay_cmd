@@ -44,6 +44,7 @@ public class CatalogoService {
             existente.setAtaque(e.getAtaque());
             existente.setTipo(e.getTipo());
             existente.setDescripcion(e.getDescripcion());
+            existente.setIaTipo(e.getIaTipo());
             Enemigo actualizado = enemigoRepo.save(existente);
             return ResponseEntity.ok(actualizado);
         }).orElse(ResponseEntity.status(404).body("Enemigo no encontrado"));
@@ -86,6 +87,8 @@ public class CatalogoService {
             existente.setEfecto(c.getEfecto());
             existente.setTipo(c.getTipo());
             existente.setDescripcion(c.getDescripcion());
+            existente.setDanio(c.getDanio());
+            existente.setRareza(c.getRareza());
             Carta actualizada = cartaRepo.save(existente);
             return ResponseEntity.ok(actualizada);
         }).orElse(ResponseEntity.status(404).body("Carta no encontrada"));
@@ -101,5 +104,13 @@ public class CatalogoService {
 
     public ResponseEntity<?> buscarCartasPorTipo(String tipo) {
         return ResponseEntity.ok(cartaRepo.findByTipo(tipo));
+    }
+
+    public ResponseEntity<?> buscarCartasPorRareza(String rareza) {
+        return ResponseEntity.ok(cartaRepo.findByRareza(rareza));
+    }
+
+    public ResponseEntity<?> buscarEnemigosPorIaTipo(String iaTipo) {
+        return ResponseEntity.ok(enemigoRepo.findByIaTipo(iaTipo));
     }
 }

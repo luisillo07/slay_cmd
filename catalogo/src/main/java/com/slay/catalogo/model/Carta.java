@@ -23,6 +23,10 @@ public class Carta {
 
     private String descripcion;
 
+    private int danio;
+
+    private String rareza;
+
     public Carta() {}
 
     public String getId() {
@@ -72,4 +76,22 @@ public class Carta {
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
     }
+
+    public int getDanio() {
+        return danio;
+    }
+
+    public void setDanio(int danio) {
+        this.danio = danio;
+    }
+
+    public String getRareza() {
+        return rareza;
+    }
+
+    public void setRareza(String rareza) {
+        this.rareza = rareza;
+    }
+
+    
 }

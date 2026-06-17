@@ -12,4 +12,6 @@ public interface EnemigoRepository extends MongoRepository<Enemigo, String> {
     List<Enemigo> findByTipo(String tipo);
 
     List<Enemigo> findByNombreContainingIgnoreCase(String nombre);
+
+    List<Enemigo> findByIaTipo(String iaTipo);
 }

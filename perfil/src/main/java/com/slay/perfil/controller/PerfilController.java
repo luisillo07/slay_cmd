@@ -6,6 +6,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @RestController
 @RequestMapping("/perfil")
 public class PerfilController {
@@ -26,5 +28,12 @@ public class PerfilController {
     @PutMapping("/{id}")
     public ResponseEntity<?> actualizar(@PathVariable Long id, @RequestBody Perfil p) {
         return perfilService.actualizar(id, p);
+    }
+
+    @PostMapping("/{usuarioId}/experiencia")
+    public ResponseEntity<?> sumarExperiencia(@PathVariable Long usuarioId,
+                                               @RequestBody Map<String, Integer> body) {
+        int exp = body.getOrDefault("experiencia", 0);
+        return perfilService.subirExperiencia(usuarioId, exp);
     }
 }

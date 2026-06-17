@@ -12,4 +12,6 @@ public interface CartaRepository extends MongoRepository<Carta, String> {
     List<Carta> findByTipo(String tipo);
 
     List<Carta> findByNombreContainingIgnoreCase(String nombre);
+
+    List<Carta> findByRareza(String rareza);
 }

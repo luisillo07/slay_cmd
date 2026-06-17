@@ -24,6 +24,8 @@ public class Enemigo {
 
     private String descripcion;
 
+    private String iaTipo;
+
     public Enemigo() {}
 
     public String getId() {
@@ -72,5 +74,13 @@ public class Enemigo {
 
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
+    }
+
+    public String getIaTipo() {
+        return iaTipo;
+    }
+
+    public void setIaTipo(String iaTipo) {
+        this.iaTipo = iaTipo;
     }
 }

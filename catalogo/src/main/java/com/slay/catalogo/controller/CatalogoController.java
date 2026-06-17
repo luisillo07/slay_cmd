@@ -47,6 +47,11 @@ public class CatalogoController {
         return service.buscarEnemigosPorTipo(tipo);
     }
 
+    @GetMapping("/enemigos/ia/{iaTipo}")
+    public ResponseEntity<?> buscarEnemigosPorIaTipo(@PathVariable String iaTipo) {
+        return service.buscarEnemigosPorIaTipo(iaTipo);
+    }
+
     //cartas
 
     @GetMapping("/cartas")
@@ -77,5 +82,10 @@ public class CatalogoController {
     @GetMapping("/cartas/tipo/{tipo}")
     public ResponseEntity<?> buscarCartasPorTipo(@PathVariable String tipo) {
         return service.buscarCartasPorTipo(tipo);
+    }
+
+    @GetMapping("/cartas/rareza/{rareza}")
+    public ResponseEntity<?> buscarCartasPorRareza(@PathVariable String rareza) {
+        return service.buscarCartasPorRareza(rareza);
     }
 }

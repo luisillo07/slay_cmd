@@ -41,7 +41,29 @@ public class PerfilService {
         if (perfil != null) {
             return ResponseEntity.ok(perfil);
         }
-        return ResponseEntity.status(404).body("Perfil no encontrado para este usuario");
+        return ResponseEntity.status(404).body("Perfil no existe");
+    }
+
+    public ResponseEntity<?> subirExperiencia(Long usuarioId, int expGanada) {
+        Perfil p = repo.findByUsuarioId(usuarioId);
+        if (p == null) {
+            p = new Perfil();
+            p.setUsuarioId(usuarioId);
+            p.setNivel(1);
+            p.setExperiencia(0);
+        }
+        p.setExperiencia(p.getExperiencia() + expGanada);
+        int nuevoNivel = p.getExperiencia() / 100;
+        if (nuevoNivel < 1) nuevoNivel = 1;
+        p.setNivel(nuevoNivel);
+        Perfil actualizado = repo.save(p);
+        return ResponseEntity.ok(actualizado);
+    }
+
+    public int calcularHpMaximo(Long usuarioId) {
+        Perfil p = repo.findByUsuarioId(usuarioId);
+        if (p == null) return 100;
+        return 80 + (p.getNivel() * 20);
     }
 
     public ResponseEntity<?> actualizar(Long id, Perfil p) {
