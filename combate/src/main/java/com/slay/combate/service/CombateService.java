@@ -2,6 +2,9 @@ package com.slay.combate.service;
 
 import com.slay.combate.client.CatalogoClient;
 import com.slay.combate.client.PerfilClient;
+import com.slay.combate.ia.AccionEnemigo;
+import com.slay.combate.ia.EstrategiaIA;
+import com.slay.combate.ia.IAFactory;
 import com.slay.combate.model.Batalla;
 import com.slay.combate.model.LogTurno;
 import com.slay.combate.model.Mazo;
@@ -156,11 +159,25 @@ public class CombateService {
             return resp;
         }
 
-        // --- FASE ENEMIGO ---
-        int danioEnemigo = b.getAtaqueEnemigo();
-        b.setHpJugador(b.getHpJugador() - danioEnemigo);
-        log.setAccionEnemigo(b.getNombreEnemigo() + " te ataca con " + danioEnemigo + " de daño");
-        log.setDanioEnemigo(danioEnemigo);
+        // --- FASE ENEMIGO (IA) ---
+        EstrategiaIA ia = IAFactory.crear(b.getIaTipoEnemigo(), b.getAtaqueEnemigo());
+        AccionEnemigo accion = ia.decidirAccion(b);
+
+        switch (accion.getTipo()) {
+            case "ATACAR":
+            case "ATACAR_DEVASTADOR":
+                b.setHpJugador(b.getHpJugador() - accion.getValor());
+                break;
+            case "CURAR":
+                int nuevaVida = b.getHpEnemigo() + accion.getValor();
+                b.setHpEnemigo(Math.min(b.getHpEnemigoMax(), nuevaVida));
+                break;
+            case "CARGAR":
+                break;
+        }
+
+        log.setAccionEnemigo(accion.getDescripcion());
+        log.setDanioEnemigo(accion.getValor());
         log.setHpJugadorDespues(Math.max(0, b.getHpJugador()));
         log.setHpEnemigoDespues(b.getHpEnemigo());
 
