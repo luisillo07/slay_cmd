@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.Map;
 
-@FeignClient(name = "perfil", url = "http://localhost:8081/perfil")
+@FeignClient(name = "perfil", url = "http://perfil-service:8081/perfil")
 public interface PerfilClient {
 
     @GetMapping("/{usuarioId}")
