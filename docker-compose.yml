@@ -1,0 +1,87 @@
+  # ---- MySQL para LOGIN ----
+  mysql-login:
+    image: mysql:8.4
+    container_name: mysql-login
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: 1234
+      MYSQL_DATABASE: login
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p1234"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # ---- MySQL para PERFIL ----
+  mysql-perfil:
+    image: mysql:8.4
+    container_name: mysql-perfil
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: 1234
+      MYSQL_DATABASE: perfil
+    ports:
+      - "3308:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p1234"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # ---- MongoDB (compartido por CATALOGO y COMBATE) ----
+  mongo:
+    image: mongo:7
+    container_name: mongo
+    restart: always
+    ports:
+      - "27017:27017"
+
+  # ===================== MICROSERVICIOS =====================
+
+  # ---- LOGIN ----
+  login-service:
+    build: ./login
+    container_name: login-service
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql-login:
+        condition: service_healthy
+
+  # ---- PERFIL ----
+  perfil-service:
+    build: ./perfil
+    container_name: perfil-service
+    ports:
+      - "8081:8081"
+    depends_on:
+      mysql-perfil:
+        condition: service_healthy
+      login-service:
+        condition: service_started
+
+  # ---- CATALOGO ----
+  catalogo-service:
+    build: ./catalogo
+    container_name: catalogo-service
+    ports:
+      - "8082:8082"
+    depends_on:
+      mongo:
+        condition: service_started
+
+  # ---- COMBATE ----
+  combate-service:
+    build: ./combate
+    container_name: combate-service
+    ports:
+      - "8083:8083"
+    depends_on:
+      mongo:
+        condition: service_started
+      catalogo-service:
+        condition: service_started
+      perfil-service:
+        condition: service_started
