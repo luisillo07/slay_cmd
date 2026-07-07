@@ -36,4 +36,18 @@ public class PerfilController {
         int exp = body.getOrDefault("experiencia", 0);
         return perfilService.subirExperiencia(usuarioId, exp);
     }
+
+    @PostMapping("/{usuarioId}/oro")
+    public ResponseEntity<?> sumarOro(@PathVariable Long usuarioId,
+                                       @RequestBody Map<String, Integer> body) {
+        int oro = body.getOrDefault("oro", 0);
+        return perfilService.sumarOro(usuarioId, oro);
+    }
+
+    @PostMapping("/{usuarioId}/oro/gastar")
+    public ResponseEntity<?> gastarOro(@PathVariable Long usuarioId,
+                                        @RequestBody Map<String, Integer> body) {
+        int costo = body.getOrDefault("costo", 0);
+        return perfilService.gastarOro(usuarioId, costo);
+    }
 }

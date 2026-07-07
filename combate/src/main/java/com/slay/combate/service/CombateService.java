@@ -170,17 +170,24 @@ public class CombateService {
             b.getHistorial().add(log);
             batallaRepo.save(b);
 
-            // Otorgar experiencia
+            // Otorgar experiencia y oro
             int expGanada = b.getHpEnemigoMax() * 2;
+            int oroGanado = b.getHpEnemigoMax();
             try {
-                Map<String, Integer> body = new HashMap<>();
-                body.put("experiencia", expGanada);
-                perfilClient.sumarExperiencia(b.getUsuarioId(), body);
+                Map<String, Integer> bodyExp = new HashMap<>();
+                bodyExp.put("experiencia", expGanada);
+                perfilClient.sumarExperiencia(b.getUsuarioId(), bodyExp);
+            } catch (Exception ignored) {}
+            try {
+                Map<String, Integer> bodyOro = new HashMap<>();
+                bodyOro.put("oro", oroGanado);
+                perfilClient.sumarOro(b.getUsuarioId(), bodyOro);
             } catch (Exception ignored) {}
 
             Map<String, Object> resp = buildResponse(b);
             resp.put("mensaje", "¡Victoria! Has derrotado a " + b.getNombreEnemigo() + ".");
             resp.put("experienciaGanada", expGanada);
+            resp.put("oroGanado", oroGanado);
             return resp;
         }
 

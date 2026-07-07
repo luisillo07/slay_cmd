@@ -32,6 +32,7 @@ public class PerfilService {
         }
 
         if (p.getNivel() <= 0) p.setNivel(1);
+        if (p.getOro() < 0) p.setOro(0);
         Perfil nuevoPerfil = repo.save(p);
         return ResponseEntity.ok(nuevoPerfil);
     }
@@ -51,11 +52,39 @@ public class PerfilService {
             p.setUsuarioId(usuarioId);
             p.setNivel(1);
             p.setExperiencia(0);
+            p.setOro(0);
         }
         p.setExperiencia(p.getExperiencia() + expGanada);
         int nuevoNivel = p.getExperiencia() / 100;
         if (nuevoNivel < 1) nuevoNivel = 1;
         p.setNivel(nuevoNivel);
+        Perfil actualizado = repo.save(p);
+        return ResponseEntity.ok(actualizado);
+    }
+
+    public ResponseEntity<?> sumarOro(Long usuarioId, int oroGanado) {
+        Perfil p = repo.findByUsuarioId(usuarioId);
+        if (p == null) {
+            p = new Perfil();
+            p.setUsuarioId(usuarioId);
+            p.setNivel(1);
+            p.setExperiencia(0);
+            p.setOro(0);
+        }
+        p.setOro(p.getOro() + oroGanado);
+        Perfil actualizado = repo.save(p);
+        return ResponseEntity.ok(actualizado);
+    }
+
+    public ResponseEntity<?> gastarOro(Long usuarioId, int costo) {
+        Perfil p = repo.findByUsuarioId(usuarioId);
+        if (p == null) {
+            return ResponseEntity.status(404).body("Perfil no encontrado");
+        }
+        if (p.getOro() < costo) {
+            return ResponseEntity.badRequest().body("Oro insuficiente. Tienes " + p.getOro() + ", necesitas " + costo);
+        }
+        p.setOro(p.getOro() - costo);
         Perfil actualizado = repo.save(p);
         return ResponseEntity.ok(actualizado);
     }

@@ -74,6 +74,56 @@ services:
       mongo:
         condition: service_started
 
+  # ---- MAZMORRA ----
+  mazmorra-service:
+    build: ./mazmorra
+    container_name: mazmorra-service
+    ports:
+      - "8084:8084"
+    depends_on:
+      mongo:
+        condition: service_started
+      catalogo-service:
+        condition: service_started
+      combate-service:
+        condition: service_started
+
+  # ---- TIENDA ----
+  tienda-service:
+    build: ./tienda
+    container_name: tienda-service
+    ports:
+      - "8085:8085"
+    depends_on:
+      catalogo-service:
+        condition: service_started
+      combate-service:
+        condition: service_started
+      perfil-service:
+        condition: service_started
+
+  # ---- HISTORIAL ----
+  historial-service:
+    build: ./historial
+    container_name: historial-service
+    ports:
+      - "8086:8086"
+    depends_on:
+      mongo:
+        condition: service_started
+
+  # ---- LOGROS ----
+  logros-service:
+    build: ./logros
+    container_name: logros-service
+    ports:
+      - "8087:8087"
+    depends_on:
+      mongo:
+        condition: service_started
+      historial-service:
+        condition: service_started
+
   # ---- COMBATE ----
   combate-service:
     build: ./combate

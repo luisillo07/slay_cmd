@@ -12,6 +12,7 @@ public class Perfil {
     private Long usuarioId;
     private int nivel;
     private int experiencia;
+    private int oro;
 
     public Perfil(){}
 
@@ -45,6 +46,14 @@ public class Perfil {
 
     public void setExperiencia(int experiencia) {
         this.experiencia = experiencia;
+    }
+
+    public int getOro() {
+        return oro;
+    }
+
+    public void setOro(int oro) {
+        this.oro = oro;
     }
 
 }

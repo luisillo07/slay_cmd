@@ -63,4 +63,12 @@ public class CombateController {
     public ResponseEntity<?> verMazo(@PathVariable Long usuarioId) {
         return ResponseEntity.ok(mazoService.obtenerMazo(usuarioId));
     }
+
+    @PostMapping("/mazo/{usuarioId}/agregar")
+    public ResponseEntity<?> agregarCarta(@PathVariable Long usuarioId,
+                                           @RequestBody Map<String, String> body) {
+        String cartaId = body.get("cartaId");
+        mazoService.agregarCarta(usuarioId, cartaId);
+        return ResponseEntity.ok(Map.of("mensaje", "Carta agregada al mazo"));
+    }
 }

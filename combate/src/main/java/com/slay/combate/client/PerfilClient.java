@@ -18,4 +18,8 @@ public interface PerfilClient {
     @PostMapping("/{usuarioId}/experiencia")
     ResponseEntity<Map<String, Object>> sumarExperiencia(@PathVariable("usuarioId") Long usuarioId,
                                                           @RequestBody Map<String, Integer> body);
+
+    @PostMapping("/{usuarioId}/oro")
+    ResponseEntity<Map<String, Object>> sumarOro(@PathVariable("usuarioId") Long usuarioId,
+                                                  @RequestBody Map<String, Integer> body);
 }
