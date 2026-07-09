@@ -23,6 +23,7 @@ public class Carta {
 
     private String descripcion;
 
+    @Min(value = 0, message = "El danio no puede ser negativo")
     private int danio;
 
     private String rareza;

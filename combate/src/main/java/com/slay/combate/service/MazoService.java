@@ -30,6 +30,8 @@ public class MazoService {
     }
 
     public void agregarCarta(Long usuarioId, String cartaId) {
+        if (cartaId == null || cartaId.isEmpty()) return;
+
         Mazo m = mazoRepo.findByUsuarioId(usuarioId).orElse(null);
 
         if (m == null) {

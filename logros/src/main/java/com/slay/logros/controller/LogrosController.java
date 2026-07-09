@@ -26,12 +26,21 @@ public class LogrosController {
 
     @PostMapping("/verificar")
     public ResponseEntity<?> verificar(@RequestBody Map<String, Object> body) {
-        Long usuarioId = Long.valueOf(body.get("usuarioId").toString());
+        Object uid = body.get("usuarioId");
+        if (uid == null) {
+            return ResponseEntity.badRequest().body("usuarioId es obligatorio");
+        }
+        Long usuarioId = Long.valueOf(uid.toString());
+
         int nivel = body.get("nivel") != null ? ((Number) body.get("nivel")).intValue() : 1;
         int cartasEnMazo = body.get("cartasEnMazo") != null
                 ? ((Number) body.get("cartasEnMazo")).intValue() : 0;
         boolean tieneLegendaria = body.get("tieneLegendaria") != null
                 && (boolean) body.get("tieneLegendaria");
+
+        if (nivel < 1) nivel = 1;
+        if (cartasEnMazo < 0) cartasEnMazo = 0;
+
         return ResponseEntity.ok(logrosService.verificarLogros(
                 usuarioId, nivel, cartasEnMazo, tieneLegendaria));
     }

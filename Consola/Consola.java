@@ -263,28 +263,32 @@ public class Consola {
                                     System.out.println("   " + (j + 1) + ". " + c.nombre + rareza + " | Daño: " + c.danio);
                                 }
                                 System.out.print("   > Opción (1-" + recompensas.size() + "): ");
-                                int idxRec;
-                                try {
-                                    idxRec = Integer.parseInt(scanner.nextLine()) - 1;
-                                } catch (NumberFormatException e) {
-                                    idxRec = -1;
+                                int idxRec = -1;
+                                while (idxRec < 0 || idxRec >= recompensas.size()) {
+                                    try {
+                                        idxRec = Integer.parseInt(scanner.nextLine()) - 1;
+                                    } catch (NumberFormatException e) {
+                                        System.out.print("   ❌ Inválido. Elige 1-" + recompensas.size() + ": ");
+                                        continue;
+                                    }
+                                    if (idxRec < 0 || idxRec >= recompensas.size()) {
+                                        System.out.print("   ❌ Fuera de rango. Elige 1-" + recompensas.size() + ": ");
+                                    }
                                 }
 
-                                if (idxRec >= 0 && idxRec < recompensas.size()) {
-                                    String cartaElegidaId = recompensas.get(idxRec).id;
-                                    String jsonElegir = String.format("{\"batallaId\":\"%s\", \"cartaId\":\"%s\"}",
-                                            batallaId, cartaElegidaId);
+                                String cartaElegidaId = recompensas.get(idxRec).id;
+                                String jsonElegir = String.format("{\"batallaId\":\"%s\", \"cartaId\":\"%s\"}",
+                                        batallaId, cartaElegidaId);
 
-                                    HttpRequest reqElegir = HttpRequest.newBuilder()
-                                            .uri(new URI(COMBATE_URL + "/elegir-recompensa"))
-                                            .header("Content-Type", "application/json")
-                                            .POST(HttpRequest.BodyPublishers.ofString(jsonElegir))
-                                            .build();
+                                HttpRequest reqElegir = HttpRequest.newBuilder()
+                                        .uri(new URI(COMBATE_URL + "/elegir-recompensa"))
+                                        .header("Content-Type", "application/json")
+                                        .POST(HttpRequest.BodyPublishers.ofString(jsonElegir))
+                                        .build();
 
-                                    HttpResponse<String> resElegir = client.send(reqElegir, HttpResponse.BodyHandlers.ofString());
-                                    if (resElegir.statusCode() == 200) {
-                                        System.out.println("   ✅ " + recompensas.get(idxRec).nombre + " agregada a tu mazo!");
-                                    }
+                                HttpResponse<String> resElegir = client.send(reqElegir, HttpResponse.BodyHandlers.ofString());
+                                if (resElegir.statusCode() == 200) {
+                                    System.out.println("   ✅ " + recompensas.get(idxRec).nombre + " agregada a tu mazo!");
                                 }
                             }
                         }
@@ -313,8 +317,15 @@ public class Consola {
                         mostrarEstado(nombreJugador, nivel, experiencia, oro);
                         System.out.println("🃏 Cartas en tu mazo: " + mazo.size());
 
-                        System.out.print("\n🛒 ¿Visitar la tienda? (s/n): ");
-                        String irTienda = scanner.nextLine();
+                        String irTienda;
+                        do {
+                            System.out.print("🛒 ¿Visitar la tienda? (s/n): ");
+                            irTienda = scanner.nextLine();
+                        } while (!"s".equalsIgnoreCase(irTienda)
+                                 && !"si".equalsIgnoreCase(irTienda)
+                                 && !"n".equalsIgnoreCase(irTienda)
+                                 && !"no".equalsIgnoreCase(irTienda));
+
                         if ("s".equalsIgnoreCase(irTienda) || "si".equalsIgnoreCase(irTienda)) {
                             visitarTienda(idUsuario);
                             mazo = cargarMazo(idUsuario);

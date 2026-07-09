@@ -21,8 +21,17 @@ public class TiendaController {
 
     @PostMapping("/comprar")
     public ResponseEntity<?> comprar(@RequestBody Map<String, Object> body) {
-        Long usuarioId = Long.valueOf(body.get("usuarioId").toString());
+        Object uid = body.get("usuarioId");
+        if (uid == null) {
+            return ResponseEntity.badRequest().body("usuarioId es obligatorio");
+        }
+        Long usuarioId = Long.valueOf(uid.toString());
+
         String cartaId = (String) body.get("cartaId");
+        if (cartaId == null || cartaId.isEmpty()) {
+            return ResponseEntity.badRequest().body("cartaId es obligatorio");
+        }
+
         return ResponseEntity.ok(tiendaService.comprarCarta(usuarioId, cartaId));
     }
 }

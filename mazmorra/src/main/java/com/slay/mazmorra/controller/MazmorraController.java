@@ -16,7 +16,11 @@ public class MazmorraController {
 
     @PostMapping("/iniciar")
     public ResponseEntity<?> iniciar(@RequestBody Map<String, Object> body) {
-        Long usuarioId = Long.valueOf(body.get("usuarioId").toString());
+        Object uid = body.get("usuarioId");
+        if (uid == null) {
+            return ResponseEntity.badRequest().body("usuarioId es obligatorio");
+        }
+        Long usuarioId = Long.valueOf(uid.toString());
         return ResponseEntity.ok(mazmorraService.iniciarMazmorra(usuarioId));
     }
 

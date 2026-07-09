@@ -24,8 +24,15 @@ public class CombateController {
 
     @PostMapping("/iniciar")
     public ResponseEntity<?> iniciar(@RequestBody Map<String, Object> body) {
-        Long usuarioId = Long.valueOf(body.get("usuarioId").toString());
+        Object uid = body.get("usuarioId");
+        if (uid == null) {
+            return ResponseEntity.badRequest().body("usuarioId es obligatorio");
+        }
+        Long usuarioId = Long.valueOf(uid.toString());
         String enemigoId = (String) body.get("enemigoId");
+        if (enemigoId == null || enemigoId.isEmpty()) {
+            return ResponseEntity.badRequest().body("enemigoId es obligatorio");
+        }
         return ResponseEntity.ok(combateService.iniciarBatalla(usuarioId, enemigoId));
     }
 
@@ -33,6 +40,9 @@ public class CombateController {
     public ResponseEntity<?> turno(@RequestBody Map<String, String> body) {
         String batallaId = body.get("batallaId");
         String cartaId = body.get("cartaId");
+        if (batallaId == null || batallaId.isEmpty() || cartaId == null || cartaId.isEmpty()) {
+            return ResponseEntity.badRequest().body("batallaId y cartaId son obligatorios");
+        }
         return ResponseEntity.ok(combateService.jugarTurno(batallaId, cartaId));
     }
 
@@ -44,6 +54,9 @@ public class CombateController {
     @PostMapping("/rendirse")
     public ResponseEntity<?> rendirse(@RequestBody Map<String, String> body) {
         String batallaId = body.get("batallaId");
+        if (batallaId == null || batallaId.isEmpty()) {
+            return ResponseEntity.badRequest().body("batallaId es obligatorio");
+        }
         return ResponseEntity.ok(combateService.rendirse(batallaId));
     }
 
@@ -56,6 +69,9 @@ public class CombateController {
     public ResponseEntity<?> elegirRecompensa(@RequestBody Map<String, String> body) {
         String batallaId = body.get("batallaId");
         String cartaId = body.get("cartaId");
+        if (batallaId == null || batallaId.isEmpty() || cartaId == null || cartaId.isEmpty()) {
+            return ResponseEntity.badRequest().body("batallaId y cartaId son obligatorios");
+        }
         return ResponseEntity.ok(recompensaService.elegirRecompensa(batallaId, cartaId));
     }
 
@@ -68,6 +84,9 @@ public class CombateController {
     public ResponseEntity<?> agregarCarta(@PathVariable Long usuarioId,
                                            @RequestBody Map<String, String> body) {
         String cartaId = body.get("cartaId");
+        if (cartaId == null || cartaId.isEmpty()) {
+            return ResponseEntity.badRequest().body("cartaId es obligatorio");
+        }
         mazoService.agregarCarta(usuarioId, cartaId);
         return ResponseEntity.ok(Map.of("mensaje", "Carta agregada al mazo"));
     }

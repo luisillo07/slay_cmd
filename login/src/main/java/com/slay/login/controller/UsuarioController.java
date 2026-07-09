@@ -45,15 +45,17 @@ public class UsuarioController {
     //validar si existe el usuario
     @PostMapping("/entrar")
     public ResponseEntity<?> login(@RequestBody Usuario u) {
-        // 1. Buscamos al usuario por su nombre
+        if (u.getNombre() == null || u.getNombre().trim().isEmpty()
+            || u.getContrasena() == null || u.getContrasena().trim().isEmpty()) {
+            return ResponseEntity.status(401).body("Credenciales incorrectas");
+        }
+
         Usuario usuarioDb = repo.findByNombre(u.getNombre()).orElse(null);
-        
-        // 2. Si existe y la contraseña coincide, devolvemos el usuario (con su ID)
+
         if (usuarioDb != null && usuarioDb.getContrasena().equals(u.getContrasena())) {
             return ResponseEntity.ok(usuarioDb);
         }
-        
-        // Si no coinciden, devolvemos un 401 Unauthorized
+
         return ResponseEntity.status(401).body("Credenciales incorrectas");
     }
 }
